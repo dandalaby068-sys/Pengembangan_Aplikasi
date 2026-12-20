@@ -1,0 +1,257 @@
+/* =====================================================
+   STYLE.CSS - TajwidKids
+   Dipakai oleh index.html dan belajar.html
+   ===================================================== */
+
+/* ---------- 1. VARIABEL WARNA (GANTI DI SINI) ---------- */
+:root {
+  /* Warna utama */
+  --primary: #3B9FF3;      /* Sky Blue */
+  --secondary: #45CFC3;    /* Soft Turquoise */
+
+  /* Warna aksen */
+  --yellow: #FFD45C;
+  --orange: #FF9B54;
+  --lavender: #B6A1F5;
+  --pink: #F5A9CE;
+  --mint: #83DDB5;
+  --emerald: #10B981;
+
+  /* Warna latar */
+  --bg-main: #F7FAFD;      /* Soft Cloud White */
+  --bg-card: #FFFFFF;      /* Pure White */
+  --bg-alt: #EAF5FF;       /* Ice Blue */
+
+  /* Warna teks */
+  --text-main: #334155;    /* Dark Slate */
+  --text-soft: #64748B;    /* Medium Slate */
+
+  /* Pengaturan umum */
+  --radius: 16px;
+  --shadow: 0 4px 16px rgba(51, 65, 85, 0.08);
+  --shadow-hover: 0 10px 28px rgba(51, 65, 85, 0.14);
+  --transition: 0.3s ease;
+}
+
+/* ---------- 2. RESET & DASAR ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--primary); text-decoration: none; transition: var(--transition); }
+ul { list-style: none; }
+
+h1, h2, h3 { line-height: 1.3; color: var(--text-main); }
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2rem; margin-bottom: 12px; }
+h3 { font-size: 1.15rem; margin-bottom: 8px; }
+p { color: var(--text-soft); margin-bottom: 12px; }
+
+/* Lebar maksimal konten */
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Section & jarak */
+.section { padding: 80px 0; scroll-margin-top: 70px; }
+.section-alt { background: var(--bg-alt); }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+
+/* ---------- 3. NAVBAR ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(51, 65, 85, 0.06);
+}
+.navbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.brand { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.nav-menu { display: flex; gap: 24px; }
+.nav-menu a { color: var(--text-main); font-weight: 600; padding: 6px 2px; border-bottom: 2px solid transparent; }
+.nav-menu a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* Tombol hamburger (disembunyikan di desktop) */
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 40px; height: 40px; flex-direction: column;
+  justify-content: center; align-items: center; gap: 5px;
+}
+.hamburger span { width: 24px; height: 3px; background: var(--text-main); border-radius: 3px; transition: var(--transition); }
+
+/* ---------- 4. TOMBOL ---------- */
+.btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.btn-center { justify-content: center; }
+.btn {
+  display: inline-block; padding: 12px 26px; border-radius: 50px;
+  font-weight: 700; border: 2px solid transparent; transition: var(--transition); cursor: pointer;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--secondary); color: #fff; }
+.btn-outline { border-color: var(--primary); color: var(--primary); background: transparent; }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-light { background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 30px; }
+.btn-ghost { border-color: #fff; color: #fff; }
+.btn-ghost:hover { background: #fff; color: var(--primary); }
+
+/* ---------- 5. HERO ---------- */
+.hero { padding: 70px 0 80px; scroll-margin-top: 70px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.badge {
+  display: inline-block; background: var(--bg-alt); color: var(--primary);
+  padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
+}
+.hero h1 { color: var(--primary); margin-bottom: 8px; }
+.tagline { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+
+/* ---------- 6. KOTAK GAMBAR + FALLBACK ---------- */
+.img-box {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  background: #E2E8F0; box-shadow: var(--shadow); aspect-ratio: 4 / 3;
+}
+.img-box img { width: 100%; height: 100%; object-fit: cover; }
+/* Jika gambar gagal dimuat (kelas ini ditambah oleh script.js) */
+.img-box.img-error img { display: none; }
+.img-box.img-error::after {
+  content: "Gambar belum ditambahkan";
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 10px; color: var(--text-soft); font-size: 0.9rem;
+}
+
+/* ---------- 7. GRID & CARD ---------- */
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-team { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.card {
+  background: var(--bg-card); padding: 28px; border-radius: var(--radius);
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+.icon {
+  width: 52px; height: 52px; border-radius: 14px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 800; color: var(--text-main);
+}
+.icon-yellow { background: var(--yellow); }
+.icon-orange { background: var(--orange); }
+.icon-pink { background: var(--pink); }
+.icon-primary { background: var(--primary); }
+.icon-mint { background: var(--mint); }
+.icon-lavender { background: var(--lavender); }
+
+.target-box {
+  margin-top: 32px; background: var(--bg-card); padding: 24px 28px;
+  border-radius: var(--radius); border-left: 6px solid var(--emerald); box-shadow: var(--shadow);
+}
+
+/* ---------- 8. SOLUSI ---------- */
+.solusi-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.solusi-grid h3 { margin-top: 18px; color: var(--primary); }
+.benefit-list li {
+  position: relative; padding-left: 30px; margin-bottom: 12px; color: var(--text-soft);
+}
+.benefit-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--emerald);
+  color: #fff; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+
+/* ---------- 9. AKSES / DEMO ---------- */
+.akses-box {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 24px; padding: 56px 32px; text-align: center; box-shadow: var(--shadow-hover);
+}
+.akses-box h2, .akses-box p { color: #fff; }
+.akses-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.akses-preview { max-width: 420px; margin: 36px auto 0; }
+
+/* ---------- 10. TIM ---------- */
+.member { text-align: center; }
+.avatar { width: 130px; height: 130px; border-radius: 50%; aspect-ratio: 1 / 1; margin: 0 auto 16px; }
+.role { color: var(--primary); font-weight: 700; margin-bottom: 0; }
+
+/* ---------- 11. FOOTER ---------- */
+.footer { background: var(--text-main); text-align: center; padding: 32px 0; }
+.footer p { color: #E2E8F0; margin-bottom: 4px; }
+
+/* ---------- 12. ANIMASI SAAT SCROLL ---------- */
+/* Elemen disembunyikan hanya jika JavaScript aktif (kelas "js" ditambah script.js) */
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.show { opacity: 1; transform: translateY(0); }
+
+/* ---------- 13. HALAMAN BELAJAR (belajar.html) ---------- */
+.belajar-header { background: var(--bg-alt); padding: 40px 0; text-align: center; }
+.belajar-header p { max-width: 680px; margin: 0 auto; }
+
+.lms-layout { display: grid; grid-template-columns: 290px 1fr; gap: 24px; padding: 32px 20px 60px; align-items: start; }
+
+.sidebar { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; position: sticky; top: 84px; }
+.sidebar h3 { color: var(--primary); }
+.sidebar-toggle { display: none; width: 100%; margin-bottom: 12px; }
+.bab-title { font-weight: 700; margin-top: 14px; font-size: 0.95rem; color: var(--text-main); }
+.sub-list { margin: 4px 0 0 4px; }
+.sub-list a {
+  display: block; padding: 5px 10px; border-radius: 8px; font-size: 0.9rem; color: var(--text-soft);
+}
+.sub-list a:hover { background: var(--bg-alt); color: var(--primary); }
+.sub-list a.active { background: var(--primary); color: #fff; }
+
+.content-area { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; min-height: 400px; }
+.materi { display: none; }
+.materi.active { display: block; animation: muncul 0.4s ease; }
+@keyframes muncul { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.materi h2 { color: var(--primary); }
+.materi-label { font-size: 0.85rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; }
+.materi .img-box { margin: 16px 0; max-width: 520px; }
+.placeholder-box { background: var(--bg-alt); border: 2px dashed var(--primary); border-radius: 12px; padding: 16px; margin: 16px 0; color: var(--text-soft); }
+
+/* Area embed/iframe: rasio 16:9 */
+.embed-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #E2E8F0; margin: 16px 0; }
+.embed-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Tambahan untuk halaman belajar: sub-judul, tombol kuis/game, embed form */
+.materi h3 { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--bg-alt); color: var(--text-main); }
+.materi h3.first { margin-top: 16px; border-top: none; padding-top: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.credit { font-size: 0.85rem; }
+.form-embed { width: 100%; height: 1200px; border: 0; border-radius: 12px; background: #E2E8F0; margin-top: 12px; }
+
+/* ---------- 14. RESPONSIVE (TABLET & MOBILE) ---------- */
+@media (max-width: 860px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.6rem; }
+  .section { padding: 56px 0; }
+
+  /* Hero & solusi jadi 1 kolom */
+  .hero-grid, .solusi-grid { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+
+  /* Hamburger tampil, menu turun ke bawah */
+  .hamburger { display: flex; }
+  .nav-menu {
+    position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-card);
+    flex-direction: column; gap: 0; padding: 8px 20px 16px;
+    box-shadow: 0 8px 16px rgba(51, 65, 85, 0.1);
+    display: none;
+  }
+  .nav-menu.open { display: flex; }
+  .nav-menu a { padding: 12px 0; border-bottom: 1px solid var(--bg-alt); }
+
+  /* LMS jadi 1 kolom, sidebar collapsible */
+  .lms-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .sidebar-toggle { display: block; }
+  .sidebar-menu { display: none; }
+  .sidebar-menu.open { display: block; }
+  .content-area { padding: 22px; }
+}
